@@ -151,7 +151,7 @@ class Particle {
   draw() {
     ctx.beginPath();
     ctx.arc(this.x, this.y, this.r, 0, Math.PI * 2);
-    ctx.fillStyle = `rgba(0,212,255,${this.a})`;
+    ctx.fillStyle = `rgba(0,255,136,${this.a})`;
     ctx.fill();
   }
 }
@@ -168,7 +168,7 @@ function connectParticles() {
         ctx.beginPath();
         ctx.moveTo(particles[i].x, particles[i].y);
         ctx.lineTo(particles[j].x, particles[j].y);
-        ctx.strokeStyle = `rgba(0,212,255,${(1 - dist / 130) * 0.13})`;
+        ctx.strokeStyle = `rgba(0,255,136,${(1 - dist / 130) * 0.15})`;
         ctx.lineWidth   = 0.6;
         ctx.stroke();
       }
