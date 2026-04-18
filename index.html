@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Muhammad Shoaib Zahoor | SDET</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+
+  <!-- SVG gradient defs (used by circle progress strokes) -->
+  <svg class="svg-defs" aria-hidden="true">
+    <defs>
+      <linearGradient id="circleGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%"   stop-color="#00d4ff" />
+        <stop offset="100%" stop-color="#8b5cf6" />
+      </linearGradient>
+    </defs>
+  </svg>
+
+  <!-- Custom Cursor -->
+  <div class="cursor-dot"  id="cursorDot"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <!-- Scroll Progress Bar -->
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <!-- ─── NAVBAR ─────────────────────────────────────────────── -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="#home" class="nav-logo">MSZ<span class="logo-dot">.</span></a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home"           class="nav-link active">Home</a></li>
+        <li><a href="#about"          class="nav-link">About</a></li>
+        <li><a href="#experience"     class="nav-link">Experience</a></li>
+        <li><a href="#projects"       class="nav-link">Projects</a></li>
+        <li><a href="#skills"         class="nav-link">Skills</a></li>
+        <li><a href="#certifications" class="nav-link">Certs</a></li>
+        <li><a href="#contact"        class="nav-link contact-btn">Contact</a></li>
+      </ul>
+
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ─── HERO ──────────────────────────────────────────────── -->
+  <section id="home" class="hero">
+    <canvas id="particleCanvas"></canvas>
+    <div class="hero-glow hero-glow--cyan"></div>
+    <div class="hero-glow hero-glow--purple"></div>
+
+    <div class="hero-container">
+      <!-- Left -->
+      <div class="hero-left">
+        <p class="hero-greeting">👋 Hello, I'm</p>
+        <h1 class="hero-name">
+          Muhammad<br />
+          <span class="gradient-text">Shoaib Zahoor</span>
+        </h1>
+
+        <div class="typewriter-wrapper">
+          <span id="typewriter"></span><span class="cursor-blink">|</span>
+        </div>
+
+        <p class="hero-bio">
+          Software Test Engineer with 4+ years of hands-on experience in automation
+          and manual testing of web, mobile, and API-driven systems. Specialized in
+          TypeScript-based automation with a passion for quality at scale.
+        </p>
+
+        <div class="hero-stats">
+          <div class="stat-item">
+            <span class="stat-number" data-target="4">0</span><span class="stat-plus">+</span>
+            <span class="stat-label">Years Exp.</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number" data-target="10">0</span><span class="stat-plus">+</span>
+            <span class="stat-label">Projects</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number" data-target="20">0</span><span class="stat-plus">+</span>
+            <span class="stat-label">Tools</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number" data-target="3">0</span>
+            <span class="stat-label">Companies</span>
+          </div>
+        </div>
+
+        <div class="hero-ctas">
+          <a href="#projects" class="btn btn-primary">
+            <i class="fas fa-briefcase"></i> View Work
+          </a>
+          <a href="#contact" class="btn btn-outline">
+            <i class="fas fa-envelope"></i> Contact Me
+          </a>
+        </div>
+
+        <div class="hero-socials">
+          <a href="https://github.com/MUHAMMAD-Shoaib-zahoor"              target="_blank" class="social-link" aria-label="GitHub">   <i class="fab fa-github"></i></a>
+          <a href="https://www.linkedin.com/in/muhammad-shoaib-zahoor/" target="_blank" class="social-link" aria-label="LinkedIn"> <i class="fab fa-linkedin-in"></i></a>
+          <a href="mailto:zackzahoor81@gmail.com"                        class="social-link" aria-label="Email">    <i class="fas fa-envelope"></i></a>
+          <a href="tel:+923428435418"                                     class="social-link" aria-label="Phone">    <i class="fas fa-phone"></i></a>
+        </div>
+      </div>
+
+      <!-- Right — skill circles card -->
+      <div class="hero-right">
+        <div class="skills-card glass-card">
+          <h3 class="skills-card-title">Core Expertise</h3>
+          <div class="skill-circles">
+
+            <div class="skill-circle-item">
+              <div class="circle-wrap" data-percent="90">
+                <svg viewBox="0 0 100 100">
+                  <circle class="circle-track"    cx="50" cy="50" r="42"/>
+                  <circle class="circle-progress" cx="50" cy="50" r="42"/>
+                </svg>
+                <span class="circle-percent">90%</span>
+              </div>
+              <span class="circle-label">Playwright</span>
+            </div>
+
+            <div class="skill-circle-item">
+              <div class="circle-wrap" data-percent="88">
+                <svg viewBox="0 0 100 100">
+                  <circle class="circle-track"    cx="50" cy="50" r="42"/>
+                  <circle class="circle-progress" cx="50" cy="50" r="42"/>
+                </svg>
+                <span class="circle-percent">88%</span>
+              </div>
+              <span class="circle-label">Cypress</span>
+            </div>
+
+            <div class="skill-circle-item">
+              <div class="circle-wrap" data-percent="83">
+                <svg viewBox="0 0 100 100">
+                  <circle class="circle-track"    cx="50" cy="50" r="42"/>
+                  <circle class="circle-progress" cx="50" cy="50" r="42"/>
+                </svg>
+                <span class="circle-percent">83%</span>
+              </div>
+              <span class="circle-label">TypeScript</span>
+            </div>
+
+            <div class="skill-circle-item">
+              <div class="circle-wrap" data-percent="85">
+                <svg viewBox="0 0 100 100">
+                  <circle class="circle-track"    cx="50" cy="50" r="42"/>
+                  <circle class="circle-progress" cx="50" cy="50" r="42"/>
+                </svg>
+                <span class="circle-percent">85%</span>
+              </div>
+              <span class="circle-label">API Testing</span>
+            </div>
+
+            <div class="skill-circle-item">
+              <div class="circle-wrap" data-percent="80">
+                <svg viewBox="0 0 100 100">
+                  <circle class="circle-track"    cx="50" cy="50" r="42"/>
+                  <circle class="circle-progress" cx="50" cy="50" r="42"/>
+                </svg>
+                <span class="circle-percent">80%</span>
+              </div>
+              <span class="circle-label">Appium</span>
+            </div>
+
+            <div class="skill-circle-item">
+              <div class="circle-wrap" data-percent="78">
+                <svg viewBox="0 0 100 100">
+                  <circle class="circle-track"    cx="50" cy="50" r="42"/>
+                  <circle class="circle-progress" cx="50" cy="50" r="42"/>
+                </svg>
+                <span class="circle-percent">78%</span>
+              </div>
+              <span class="circle-label">CI/CD</span>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── MARQUEE ───────────────────────────────────────────── -->
+  <div class="marquee-section" aria-hidden="true">
+    <div class="marquee-track">
+      <div class="marquee-content">
+        <span class="marquee-item"><i class="fas fa-play-circle"></i> Playwright</span>
+        <span class="marquee-item"><i class="fas fa-vial"></i> Cypress</span>
+        <span class="marquee-item"><i class="fas fa-mobile-alt"></i> Appium</span>
+        <span class="marquee-item"><i class="fas fa-robot"></i> Selenium</span>
+        <span class="marquee-item"><i class="fas fa-code"></i> TypeScript</span>
+        <span class="marquee-item"><i class="fab fa-js"></i> JavaScript</span>
+        <span class="marquee-item"><i class="fas fa-paper-plane"></i> Postman</span>
+        <span class="marquee-item"><i class="fas fa-terminal"></i> Newman</span>
+        <span class="marquee-item"><i class="fab fa-jenkins"></i> Jenkins</span>
+        <span class="marquee-item"><i class="fab fa-github"></i> GitHub Actions</span>
+        <span class="marquee-item"><i class="fab fa-gitlab"></i> GitLab CI</span>
+        <span class="marquee-item"><i class="fab fa-aws"></i> AWS</span>
+        <span class="marquee-item"><i class="fas fa-bug"></i> Jira</span>
+        <span class="marquee-item"><i class="fas fa-database"></i> SQL</span>
+        <span class="marquee-item"><i class="fas fa-globe"></i> BrowserStack</span>
+        <span class="marquee-item"><i class="fas fa-flask"></i> Sauce Labs</span>
+        <span class="marquee-item"><i class="fas fa-chart-bar"></i> JMeter</span>
+        <span class="marquee-item"><i class="fas fa-tasks"></i> Azure DevOps</span>
+      </div>
+      <div class="marquee-content" aria-hidden="true">
+        <span class="marquee-item"><i class="fas fa-play-circle"></i> Playwright</span>
+        <span class="marquee-item"><i class="fas fa-vial"></i> Cypress</span>
+        <span class="marquee-item"><i class="fas fa-mobile-alt"></i> Appium</span>
+        <span class="marquee-item"><i class="fas fa-robot"></i> Selenium</span>
+        <span class="marquee-item"><i class="fas fa-code"></i> TypeScript</span>
+        <span class="marquee-item"><i class="fab fa-js"></i> JavaScript</span>
+        <span class="marquee-item"><i class="fas fa-paper-plane"></i> Postman</span>
+        <span class="marquee-item"><i class="fas fa-terminal"></i> Newman</span>
+        <span class="marquee-item"><i class="fab fa-jenkins"></i> Jenkins</span>
+        <span class="marquee-item"><i class="fab fa-github"></i> GitHub Actions</span>
+        <span class="marquee-item"><i class="fab fa-gitlab"></i> GitLab CI</span>
+        <span class="marquee-item"><i class="fab fa-aws"></i> AWS</span>
+        <span class="marquee-item"><i class="fas fa-bug"></i> Jira</span>
+        <span class="marquee-item"><i class="fas fa-database"></i> SQL</span>
+        <span class="marquee-item"><i class="fas fa-globe"></i> BrowserStack</span>
+        <span class="marquee-item"><i class="fas fa-flask"></i> Sauce Labs</span>
+        <span class="marquee-item"><i class="fas fa-chart-bar"></i> JMeter</span>
+        <span class="marquee-item"><i class="fas fa-tasks"></i> Azure DevOps</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── ABOUT ─────────────────────────────────────────────── -->
+  <section id="about" class="section about-section">
+    <div class="container">
+      <div class="section-tag" data-aos="fade-up">01 — About Me</div>
+      <h2 class="section-title" data-aos="fade-up">
+        Who <span class="gradient-text">I Am</span>
+      </h2>
+
+      <div class="about-grid">
+        <div class="about-left" data-aos="fade-right">
+          <p>
+            I'm <strong>Muhammad Shoaib Zahoor</strong>, a Software Test Engineer (SDET)
+            based in Lahore, Pakistan. With 4+ years of professional experience, I specialise
+            in building robust test automation frameworks that keep software quality high and
+            release cycles fast.
+          </p>
+          <p>
+            My career started at <strong>Fajar Technologies</strong>, where I built a solid
+            foundation in test planning and automation. I then expanded my expertise at
+            <strong>Black Box Labs</strong> working across diverse web, mobile, and API
+            projects. Today, I drive quality engineering at <strong>Brixment</strong> (Remote), owning
+            end-to-end test strategy from design to CI/CD integration.
+          </p>
+          <p>
+            I'm passionate about <strong>shifting quality left</strong> — weaving testing
+            deep into development workflows through automated pipelines, making every commit a
+            safer one. I work across web (Playwright, Cypress), mobile (Appium), API
+            (Postman, Newman), and performance (JMeter), backed by solid TypeScript and SQL.
+          </p>
+          <p>
+            Great QA is invisible — when done right, bugs don't reach production and teams
+            ship with confidence.
+          </p>
+          <a href="#contact" class="btn btn-primary" style="margin-top:1.5rem;display:inline-flex;">
+            <i class="fas fa-envelope"></i> Get In Touch
+          </a>
+        </div>
+
+        <div class="about-right" data-aos="fade-left">
+          <div class="highlight-cards">
+
+            <div class="highlight-card glass-card">
+              <div class="highlight-icon"><i class="fas fa-calendar-check"></i></div>
+              <div class="highlight-content">
+                <h4>4+ Years Experience</h4>
+                <p>Professional QA engineering across startups and product companies in Lahore</p>
+              </div>
+            </div>
+
+            <div class="highlight-card glass-card">
+              <div class="highlight-icon"><i class="fas fa-code-branch"></i></div>
+              <div class="highlight-content">
+                <h4>10+ Projects Delivered</h4>
+                <p>From CPM scheduling tools to video streaming and enterprise mobile apps</p>
+              </div>
+            </div>
+
+            <div class="highlight-card glass-card">
+              <div class="highlight-icon"><i class="fas fa-layer-group"></i></div>
+              <div class="highlight-content">
+                <h4>Full-Stack Testing</h4>
+                <p>Web, iOS/Android mobile, REST API, performance, and SQL backend validation</p>
+              </div>
+            </div>
+
+            <div class="highlight-card glass-card">
+              <div class="highlight-icon"><i class="fas fa-infinity"></i></div>
+              <div class="highlight-content">
+                <h4>CI/CD Champion</h4>
+                <p>Jenkins, GitHub Actions, GitLab CI — automated pipelines at every layer</p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── EXPERIENCE ────────────────────────────────────────── -->
+  <section id="experience" class="section experience-section">
+    <div class="container">
+      <div class="section-tag" data-aos="fade-up">02 — Experience</div>
+      <h2 class="section-title" data-aos="fade-up">
+        Where I've <span class="gradient-text">Worked</span>
+      </h2>
+
+      <div class="timeline">
+
+        <!-- Brixment -->
+        <div class="timeline-item" data-aos="fade-up">
+          <div class="timeline-dot"></div>
+          <div class="timeline-card glass-card">
+            <div class="timeline-header">
+              <div class="timeline-title-group">
+                <h3 class="timeline-role">Software Quality Assurance Engineer</h3>
+                <span class="company-badge">Brixment</span>
+                <span class="remote-badge"><i class="fas fa-globe"></i> Remote</span>
+              </div>
+              <span class="date-pill">2025 – Present</span>
+            </div>
+            <ul class="timeline-bullets">
+              <li>Perform <strong>end-to-end manual and automation testing</strong> of web applications, APIs, and backend services</li>
+              <li>Develop and maintain automated test suites using <strong>TypeScript and JavaScript</strong> with Cypress and Playwright</li>
+              <li>Integrate automated tests into <strong>CI/CD pipelines</strong> using Jenkins, GitHub Actions, and AWS-based workflows</li>
+              <li>Analyse test results via <strong>Cypress Cloud</strong>, reduce flaky tests, and improve execution stability</li>
+              <li>Collaborate with developers and product owners in a <strong>Scrum environment</strong> to ensure clear, testable requirements</li>
+              <li>Participate in sprint reviews and demonstrate <strong>test coverage, quality metrics</strong>, and release readiness</li>
+            </ul>
+            <div class="tech-tags">
+              <span class="tech-tag">Playwright</span>
+              <span class="tech-tag">Cypress</span>
+              <span class="tech-tag">TypeScript</span>
+              <span class="tech-tag">Jenkins</span>
+              <span class="tech-tag">GitHub Actions</span>
+              <span class="tech-tag">AWS</span>
+              <span class="tech-tag">Cypress Cloud</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Devsorb -->
+        <div class="timeline-item" data-aos="fade-up">
+          <div class="timeline-dot"></div>
+          <div class="timeline-card glass-card">
+            <div class="timeline-header">
+              <div class="timeline-title-group">
+                <h3 class="timeline-role">Quality Assurance Automation Engineer</h3>
+                <span class="company-badge">Devsorb</span>
+                <span class="remote-badge"><i class="fas fa-building"></i> On-site</span>
+              </div>
+              <span class="date-pill">Sep 2025 – Mar 2026</span>
+            </div>
+            <ul class="timeline-bullets">
+              <li>Designed and executed <strong>automated test suites</strong> for web applications and APIs using modern testing frameworks</li>
+              <li>Performed <strong>API testing</strong> using Postman and validated backend services against AWS-hosted infrastructure</li>
+              <li>Collaborated with cross-functional teams in an <strong>Agile environment</strong> to ensure quality at every sprint</li>
+              <li>Conducted <strong>regression, smoke, and exploratory testing</strong> across multiple product releases</li>
+            </ul>
+            <div class="tech-tags">
+              <span class="tech-tag">API Testing</span>
+              <span class="tech-tag">AWS</span>
+              <span class="tech-tag">Postman</span>
+              <span class="tech-tag">Automation Testing</span>
+              <span class="tech-tag">Agile / Scrum</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Black Box Labs -->
+        <div class="timeline-item" data-aos="fade-up">
+          <div class="timeline-dot"></div>
+          <div class="timeline-card glass-card">
+            <div class="timeline-header">
+              <div class="timeline-title-group">
+                <h3 class="timeline-role">SQA Engineer</h3>
+                <span class="company-badge">Black Box Labs</span>
+              </div>
+              <span class="date-pill">2023 – 2025</span>
+            </div>
+            <ul class="timeline-bullets">
+              <li>Conducted <strong>functional, regression, and exploratory testing</strong> for web and mobile applications</li>
+              <li>Built automation frameworks using <strong>Cypress, Playwright, Appium, and Selenium</strong></li>
+              <li>Performed <strong>API testing</strong> using Postman and Swagger; validated backend data using SQL queries</li>
+              <li>Integrated automation pipelines with <strong>Jenkins and Git-based workflows</strong></li>
+              <li>Actively contributed to Agile ceremonies including <strong>sprint planning, daily standups</strong>, and retrospectives</li>
+            </ul>
+            <div class="tech-tags">
+              <span class="tech-tag">Cypress</span>
+              <span class="tech-tag">Playwright</span>
+              <span class="tech-tag">Appium</span>
+              <span class="tech-tag">Selenium</span>
+              <span class="tech-tag">Postman</span>
+              <span class="tech-tag">SQL</span>
+              <span class="tech-tag">Jenkins</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Fajar Technologies -->
+        <div class="timeline-item" data-aos="fade-up">
+          <div class="timeline-dot"></div>
+          <div class="timeline-card glass-card">
+            <div class="timeline-header">
+              <div class="timeline-title-group">
+                <h3 class="timeline-role">Associate QA Engineer</h3>
+                <span class="company-badge">Fajar Technologies</span>
+              </div>
+              <span class="date-pill">2022 – 2023</span>
+            </div>
+            <ul class="timeline-bullets">
+              <li>Created and executed detailed <strong>test plans, test cases, and regression suites</strong></li>
+              <li>Automated API and backend test flows using <strong>Karate and Katalon</strong></li>
+              <li>Conducted <strong>UAT support and post-release validation</strong> to ensure production stability</li>
+              <li>Reported defects, risks, and testing metrics to stakeholders using <strong>Jira and Azure DevOps</strong></li>
+            </ul>
+            <div class="tech-tags">
+              <span class="tech-tag">Karate</span>
+              <span class="tech-tag">Katalon</span>
+              <span class="tech-tag">Jira</span>
+              <span class="tech-tag">Azure DevOps</span>
+              <span class="tech-tag">UAT</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── PROJECTS ──────────────────────────────────────────── -->
+  <section id="projects" class="section projects-section">
+    <div class="container">
+      <div class="section-tag" data-aos="fade-up">03 — Projects</div>
+      <h2 class="section-title" data-aos="fade-up">
+        Featured <span class="gradient-text">Work</span>
+      </h2>
+
+      <div class="projects-grid">
+
+        <!-- Planera.io -->
+        <div class="project-card glass-card" data-aos="fade-up">
+          <div class="project-icon"><i class="fas fa-project-diagram"></i></div>
+          <h3 class="project-title">Planera.io</h3>
+          <p class="project-subtitle">CPM Scheduling Tool · 2024</p>
+          <p class="project-desc">Enterprise-grade critical path method scheduling platform used by construction and project management teams worldwide.</p>
+          <ul class="project-highlights">
+            <li>Built <strong>UI and API automation</strong> tests using Playwright and Cypress with TypeScript</li>
+            <li>Integrated tests into <strong>GitLab CI pipelines</strong> for continuous testing and delivery</li>
+            <li>Collaborated with PMs to review <strong>test coverage and quality metrics</strong></li>
+          </ul>
+          <div class="project-tags">
+            <span class="tech-tag">Cypress</span>
+            <span class="tech-tag">Playwright</span>
+            <span class="tech-tag">TypeScript</span>
+            <span class="tech-tag">GitLab CI</span>
+            <span class="tech-tag">Jira</span>
+          </div>
+          <div class="project-links">
+            <a href="https://github.com/MUHAMMAD-Shoaib-zahoor" target="_blank" class="project-link"><i class="fab fa-github"></i> GitHub</a>
+          </div>
+        </div>
+
+        <!-- Modus -->
+        <div class="project-card glass-card" data-aos="fade-up" data-aos-delay="80">
+          <div class="project-icon"><i class="fas fa-mobile-alt"></i></div>
+          <h3 class="project-title">Modus</h3>
+          <p class="project-subtitle">Android / iOS Application · 2024</p>
+          <p class="project-desc">Native cross-platform mobile app with complex user flows, real-time sync, and production-readiness cloud testing.</p>
+          <ul class="project-highlights">
+            <li>Automated <strong>end-to-end scenarios</strong> for native Android and iOS using Appium</li>
+            <li>Executed cloud test runs on <strong>Sauce Labs and Appetize.io</strong> for production readiness</li>
+            <li>Performed <strong>regression and exploratory testing</strong> to ensure stability across releases</li>
+          </ul>
+          <div class="project-tags">
+            <span class="tech-tag">Appium</span>
+            <span class="tech-tag">WebDriverIO</span>
+            <span class="tech-tag">JavaScript</span>
+            <span class="tech-tag">Sauce Labs</span>
+            <span class="tech-tag">Azure DevOps</span>
+          </div>
+          <div class="project-links">
+            <a href="https://github.com/MUHAMMAD-Shoaib-zahoor" target="_blank" class="project-link"><i class="fab fa-github"></i> GitHub</a>
+          </div>
+        </div>
+
+        <!-- Scan123 -->
+        <div class="project-card glass-card" data-aos="fade-up" data-aos-delay="160">
+          <div class="project-icon"><i class="fas fa-file-alt"></i></div>
+          <h3 class="project-title">Scan123</h3>
+          <p class="project-subtitle">Document Management System · 2023–2024</p>
+          <p class="project-desc">Cloud-based DMS supporting file uploads, canvas-based digital signatures, and document processing workflows.</p>
+          <ul class="project-highlights">
+            <li>Automated <strong>file uploads, canvas signatures</strong>, and document processing workflows</li>
+            <li>Validated <strong>backend data integrity</strong> via SQL queries for transactional accuracy</li>
+            <li>Conducted <strong>regression and post-release testing</strong> to verify system stability</li>
+          </ul>
+          <div class="project-tags">
+            <span class="tech-tag">Katalon</span>
+            <span class="tech-tag">SQL</span>
+            <span class="tech-tag">GitHub</span>
+          </div>
+          <div class="project-links">
+            <a href="https://github.com/MUHAMMAD-Shoaib-zahoor" target="_blank" class="project-link"><i class="fab fa-github"></i> GitHub</a>
+          </div>
+        </div>
+
+        <!-- OFTV -->
+        <div class="project-card glass-card" data-aos="fade-up" data-aos-delay="80">
+          <div class="project-icon"><i class="fas fa-play"></i></div>
+          <h3 class="project-title">OFTV</h3>
+          <p class="project-subtitle">Video Streaming Platform · 2023–2024</p>
+          <p class="project-desc">High-traffic video streaming service requiring robust API and performance testing to ensure smooth playback under load.</p>
+          <ul class="project-highlights">
+            <li>Performed comprehensive <strong>REST API testing</strong> using Postman and Swagger</li>
+            <li>Conducted <strong>load and performance testing</strong> using JMeter to identify bottlenecks</li>
+            <li>Reported <strong>performance metrics and stability risks</strong> to engineering stakeholders</li>
+          </ul>
+          <div class="project-tags">
+            <span class="tech-tag">Postman</span>
+            <span class="tech-tag">Swagger</span>
+            <span class="tech-tag">JMeter</span>
+            <span class="tech-tag">REST APIs</span>
+          </div>
+          <div class="project-links">
+            <a href="https://github.com/MUHAMMAD-Shoaib-zahoor" target="_blank" class="project-link"><i class="fab fa-github"></i> GitHub</a>
+          </div>
+        </div>
+
+        <!-- Arootah & Martide -->
+        <div class="project-card glass-card" data-aos="fade-up" data-aos-delay="160">
+          <div class="project-icon"><i class="fas fa-briefcase"></i></div>
+          <h3 class="project-title">Arootah &amp; Martide</h3>
+          <p class="project-subtitle">Business Workflow Platforms · 2023–2024</p>
+          <p class="project-desc">Enterprise platforms covering hiring, onboarding, goal tracking, and maritime crew management workflows.</p>
+          <ul class="project-highlights">
+            <li>Built <strong>QA automation flows</strong> for hiring, onboarding, and goal-tracking modules</li>
+            <li>Executed <strong>UI validation and backend verification</strong> under real-world user scenarios</li>
+            <li>Supported <strong>UAT</strong> with business stakeholders across multiple sprint releases</li>
+          </ul>
+          <div class="project-tags">
+            <span class="tech-tag">Playwright</span>
+            <span class="tech-tag">Cypress</span>
+            <span class="tech-tag">Postman</span>
+            <span class="tech-tag">UAT</span>
+          </div>
+          <div class="project-links">
+            <a href="https://github.com/MUHAMMAD-Shoaib-zahoor" target="_blank" class="project-link"><i class="fab fa-github"></i> GitHub</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── SKILLS ────────────────────────────────────────────── -->
+  <section id="skills" class="section skills-section">
+    <div class="container">
+      <div class="section-tag" data-aos="fade-up">04 — Skills</div>
+      <h2 class="section-title" data-aos="fade-up">
+        Technical <span class="gradient-text">Arsenal</span>
+      </h2>
+
+      <div class="skills-grid">
+
+        <div class="skill-category-card glass-card" data-aos="fade-up">
+          <div class="skill-cat-header">
+            <i class="fas fa-robot"></i>
+            <h3>Test Automation</h3>
+          </div>
+          <div class="skill-pills">
+            <span class="skill-pill"><i class="fas fa-play-circle"></i> Playwright</span>
+            <span class="skill-pill"><i class="fas fa-vial"></i> Cypress</span>
+            <span class="skill-pill"><i class="fas fa-mobile-alt"></i> Appium</span>
+            <span class="skill-pill"><i class="fas fa-robot"></i> Selenium</span>
+            <span class="skill-pill"><i class="fas fa-leaf"></i> Karate</span>
+            <span class="skill-pill"><i class="fas fa-puzzle-piece"></i> Katalon</span>
+            <span class="skill-pill"><i class="fas fa-cogs"></i> WebDriverIO</span>
+          </div>
+        </div>
+
+        <div class="skill-category-card glass-card" data-aos="fade-up" data-aos-delay="80">
+          <div class="skill-cat-header">
+            <i class="fas fa-paper-plane"></i>
+            <h3>API &amp; Performance Testing</h3>
+          </div>
+          <div class="skill-pills">
+            <span class="skill-pill"><i class="fas fa-paper-plane"></i> Postman</span>
+            <span class="skill-pill"><i class="fas fa-book"></i> Swagger</span>
+            <span class="skill-pill"><i class="fas fa-terminal"></i> Newman</span>
+            <span class="skill-pill"><i class="fas fa-network-wired"></i> REST APIs</span>
+            <span class="skill-pill"><i class="fas fa-chart-bar"></i> JMeter</span>
+          </div>
+        </div>
+
+        <div class="skill-category-card glass-card" data-aos="fade-up" data-aos-delay="160">
+          <div class="skill-cat-header">
+            <i class="fas fa-infinity"></i>
+            <h3>CI/CD &amp; DevOps</h3>
+          </div>
+          <div class="skill-pills">
+            <span class="skill-pill"><i class="fab fa-jenkins"></i> Jenkins</span>
+            <span class="skill-pill"><i class="fab fa-github"></i> GitHub Actions</span>
+            <span class="skill-pill"><i class="fab fa-gitlab"></i> GitLab CI</span>
+            <span class="skill-pill"><i class="fab fa-aws"></i> AWS</span>
+            <span class="skill-pill"><i class="fas fa-cloud"></i> CloudWatch</span>
+            <span class="skill-pill"><i class="fas fa-server"></i> EC2 / S3</span>
+          </div>
+        </div>
+
+        <div class="skill-category-card glass-card" data-aos="fade-up" data-aos-delay="0">
+          <div class="skill-cat-header">
+            <i class="fas fa-code"></i>
+            <h3>Languages</h3>
+          </div>
+          <div class="skill-pills">
+            <span class="skill-pill"><i class="fas fa-code"></i> TypeScript</span>
+            <span class="skill-pill"><i class="fab fa-js"></i> JavaScript</span>
+            <span class="skill-pill"><i class="fab fa-python"></i> Python</span>
+            <span class="skill-pill"><i class="fas fa-database"></i> SQL</span>
+            <span class="skill-pill"><i class="fab fa-html5"></i> HTML</span>
+            <span class="skill-pill"><i class="fab fa-css3-alt"></i> CSS</span>
+          </div>
+        </div>
+
+        <div class="skill-category-card glass-card" data-aos="fade-up" data-aos-delay="80">
+          <div class="skill-cat-header">
+            <i class="fas fa-tasks"></i>
+            <h3>Test Management</h3>
+          </div>
+          <div class="skill-pills">
+            <span class="skill-pill"><i class="fab fa-jira"></i> Jira</span>
+            <span class="skill-pill"><i class="fas fa-sitemap"></i> Azure DevOps</span>
+            <span class="skill-pill"><i class="fas fa-users"></i> Scrum / Agile</span>
+            <span class="skill-pill"><i class="fas fa-clipboard-list"></i> Test Plans</span>
+            <span class="skill-pill"><i class="fas fa-bug"></i> Bug Reporting</span>
+          </div>
+        </div>
+
+        <div class="skill-category-card glass-card" data-aos="fade-up" data-aos-delay="160">
+          <div class="skill-cat-header">
+            <i class="fas fa-globe"></i>
+            <h3>Platforms &amp; Cloud Testing</h3>
+          </div>
+          <div class="skill-pills">
+            <span class="skill-pill"><i class="fas fa-globe"></i> BrowserStack</span>
+            <span class="skill-pill"><i class="fas fa-flask"></i> Sauce Labs</span>
+            <span class="skill-pill"><i class="fas fa-mobile"></i> Appetize.io</span>
+            <span class="skill-pill"><i class="fab fa-git-alt"></i> Git</span>
+            <span class="skill-pill"><i class="fas fa-vial"></i> Cypress Cloud</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── CERTIFICATIONS & EDUCATION ────────────────────────── -->
+  <section id="certifications" class="section certs-section">
+    <div class="container">
+      <div class="section-tag" data-aos="fade-up">05 — Credentials</div>
+      <h2 class="section-title" data-aos="fade-up">
+        Certifications &amp; <span class="gradient-text">Education</span>
+      </h2>
+
+      <div class="certs-edu-grid">
+
+        <!-- Certifications column -->
+        <div data-aos="fade-right">
+          <h3 class="column-title"><i class="fas fa-certificate"></i> Certifications</h3>
+
+          <div class="cert-card glass-card">
+            <div class="cert-icon"><i class="fas fa-vial"></i></div>
+            <div class="cert-content">
+              <h4>Cypress – Modern Automation Testing from Scratch + Frameworks</h4>
+              <p class="cert-issuer"><i class="fas fa-graduation-cap"></i> Udemy</p>
+              <p class="cert-year">2024</p>
+              <a href="#" class="cert-link">View Certificate <i class="fas fa-arrow-right"></i></a>
+            </div>
+          </div>
+
+          <div class="cert-card glass-card">
+            <div class="cert-icon"><i class="fas fa-mobile-alt"></i></div>
+            <div class="cert-content">
+              <h4>Appium with WebDriverIO – Mobile Automation (Android / iOS)</h4>
+              <p class="cert-issuer"><i class="fas fa-graduation-cap"></i> Udemy</p>
+              <p class="cert-year">2024</p>
+              <a href="#" class="cert-link">View Certificate <i class="fas fa-arrow-right"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Education column -->
+        <div data-aos="fade-left">
+          <h3 class="column-title"><i class="fas fa-university"></i> Education</h3>
+
+          <div class="edu-card glass-card">
+            <div class="edu-icon"><i class="fas fa-graduation-cap"></i></div>
+            <div class="edu-content">
+              <h4>Bachelor of Science in Software Engineering</h4>
+              <p class="edu-institution">Lahore Garrison University</p>
+              <p class="edu-location"><i class="fas fa-map-marker-alt"></i> Lahore, Pakistan</p>
+              <span class="date-pill" style="margin-top:.75rem;display:inline-block;">2019 – 2023</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── CONTACT ───────────────────────────────────────────── -->
+  <section id="contact" class="section contact-section">
+    <div class="container">
+      <div class="section-tag" data-aos="fade-up">06 — Contact</div>
+      <h2 class="section-title" data-aos="fade-up">
+        Get <span class="gradient-text">In Touch</span>
+      </h2>
+      <p class="section-subtitle" data-aos="fade-up">
+        Have a project in mind or want to discuss QA strategy? I'd love to hear from you.
+      </p>
+
+      <div class="contact-grid">
+
+        <!-- Info cards -->
+        <div class="contact-info" data-aos="fade-right">
+
+          <div class="contact-card glass-card">
+            <i class="fas fa-envelope"></i>
+            <div>
+              <h4>Email</h4>
+              <a href="mailto:zackzahoor81@gmail.com">zackzahoor81@gmail.com</a>
+            </div>
+          </div>
+
+          <div class="contact-card glass-card">
+            <i class="fab fa-linkedin-in"></i>
+            <div>
+              <h4>LinkedIn</h4>
+              <a href="https://www.linkedin.com/in/muhammad-shoaib-zahoor/" target="_blank">linkedin.com/in/muhammad-shoaib-zahoor</a>
+            </div>
+          </div>
+
+          <div class="contact-card glass-card">
+            <i class="fas fa-map-marker-alt"></i>
+            <div>
+              <h4>Location</h4>
+              <p>Lahore, Pakistan</p>
+            </div>
+          </div>
+
+          <div class="contact-card glass-card">
+            <span class="availability-dot"></span>
+            <div>
+              <h4>Availability</h4>
+              <p class="available-text">Open to remote opportunities</p>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Form -->
+        <div class="contact-form-wrap" data-aos="fade-left">
+          <form class="contact-form glass-card" id="contactForm" novalidate>
+
+            <div class="form-group">
+              <input type="text"  id="fname"    name="name"    placeholder=" " required />
+              <label for="fname">Your Name</label>
+              <span class="form-error">Please enter your name</span>
+            </div>
+
+            <div class="form-group">
+              <input type="email" id="femail"   name="email"   placeholder=" " required />
+              <label for="femail">Your Email</label>
+              <span class="form-error">Please enter a valid email address</span>
+            </div>
+
+            <div class="form-group">
+              <input type="text"  id="fsubject" name="subject" placeholder=" " required />
+              <label for="fsubject">Subject</label>
+              <span class="form-error">Please enter a subject</span>
+            </div>
+
+            <div class="form-group">
+              <textarea id="fmessage" name="message" rows="5" placeholder=" " required></textarea>
+              <label for="fmessage">Your Message</label>
+              <span class="form-error">Please enter your message</span>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-full">
+              <span>Send Message</span>
+              <i class="fas fa-paper-plane"></i>
+            </button>
+
+            <div class="form-success" id="formSuccess">
+              <i class="fas fa-check-circle"></i> Message sent successfully!
+            </div>
+
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── FOOTER ────────────────────────────────────────────── -->
+  <footer class="footer">
+    <div class="container">
+      <p>
+        Crafted with <span style="color:#ef4444;">♥</span> by
+        <span class="gradient-text">Muhammad Shoaib Zahoor</span>
+      </p>
+      <p class="footer-sub">Software Test Engineer (SDET) · Lahore, Pakistan</p>
+    </div>
+  </footer>
+
+  <!-- Back to Top -->
+  <button class="back-to-top" id="backToTop" aria-label="Back to top">
+    <i class="fas fa-chevron-up"></i>
+  </button>
+
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script src="js/scripts.js"></script>
+</body>
+</html>
