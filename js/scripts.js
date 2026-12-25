@@ -1,12 +1,15 @@
 /* ============================================================
    CUSTOM CURSOR
    ============================================================ */
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const cursorDot  = document.getElementById('cursorDot');
 const cursorRing = document.getElementById('cursorRing');
 
 let mX = 0, mY = 0, rX = 0, rY = 0;
 
-document.addEventListener('mousemove', e => {
+/* Mouse only: touch screens keep their normal behaviour */
+if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) document.addEventListener('mousemove', e => {
+  document.documentElement.classList.add('has-cursor');
   mX = e.clientX;
   mY = e.clientY;
   cursorDot.style.left = mX + 'px';
@@ -21,7 +24,7 @@ document.addEventListener('mousemove', e => {
   requestAnimationFrame(animRing);
 })();
 
-document.querySelectorAll('a, button, .skill-pill, .tech-tag, .project-card, .highlight-card, .contact-card, .stat-item, .marquee-item').forEach(el => {
+document.querySelectorAll('a, button, .skill-pill, .tech-tag, .project-card, .res, .contact-card, .stat-item, .marquee-item').forEach(el => {
   el.addEventListener('mouseenter', () => cursorRing.classList.add('hover'));
   el.addEventListener('mouseleave', () => cursorRing.classList.remove('hover'));
 });
@@ -51,14 +54,25 @@ window.addEventListener('scroll', () => {
 }, { passive: true });
 
 hamburger.addEventListener('click', () => {
-  hamburger.classList.toggle('open');
-  navLinks.classList.toggle('open');
+  setMenu(!navLinks.classList.contains('open'));
+});
+
+function setMenu(open) {
+  hamburger.classList.toggle('open', open);
+  navLinks.classList.toggle('open', open);
+  hamburger.setAttribute('aria-expanded', String(open));
+}
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && navLinks.classList.contains('open')) {
+    setMenu(false);
+    hamburger.focus();
+  }
 });
 
 allLinks.forEach(link => {
   link.addEventListener('click', () => {
-    hamburger.classList.remove('open');
-    navLinks.classList.remove('open');
+    setMenu(false);
   });
 });
 
@@ -84,11 +98,10 @@ function updateActive() {
    ============================================================ */
 const typeEl = document.getElementById('typewriter');
 const titles = [
-  'Software Test Engineer (SDET)',
-  'QA Automation Specialist',
-  'Playwright & Cypress Expert',
-  'Test Automation Architect',
-  'API & Mobile Testing Pro',
+  'SDET | QA Automation Engineer',
+  'Playwright & Cypress Frameworks',
+  'AI-Agent QA Workflows',
+  'Web, Mobile & API Automation',
 ];
 
 let tIdx = 0, cIdx = 0, deleting = false;
@@ -114,11 +127,12 @@ function typeWriter() {
 
   setTimeout(typeWriter, speed);
 }
-typeWriter();
+if (!reduceMotion) typeWriter();
 
 /* ============================================================
    PARTICLE CANVAS (Hero background)
    ============================================================ */
+const accentRgb = getComputedStyle(document.documentElement).getPropertyValue('--accent-rgb').trim();
 const canvas = document.getElementById('particleCanvas');
 const ctx    = canvas.getContext('2d');
 
@@ -151,7 +165,7 @@ class Particle {
   draw() {
     ctx.beginPath();
     ctx.arc(this.x, this.y, this.r, 0, Math.PI * 2);
-    ctx.fillStyle = `rgba(0,255,136,${this.a})`;
+    ctx.fillStyle = `rgb(${accentRgb} / ${this.a})`;
     ctx.fill();
   }
 }
@@ -168,7 +182,7 @@ function connectParticles() {
         ctx.beginPath();
         ctx.moveTo(particles[i].x, particles[i].y);
         ctx.lineTo(particles[j].x, particles[j].y);
-        ctx.strokeStyle = `rgba(0,255,136,${(1 - dist / 130) * 0.15})`;
+        ctx.strokeStyle = `rgb(${accentRgb} / ${(1 - dist / 130) * 0.15})`;
         ctx.lineWidth   = 0.6;
         ctx.stroke();
       }
@@ -180,52 +194,92 @@ function animParticles() {
   ctx.clearRect(0, 0, canvas.width, canvas.height);
   particles.forEach(p => { p.update(); p.draw(); });
   connectParticles();
-  requestAnimationFrame(animParticles);
+  if (!reduceMotion) requestAnimationFrame(animParticles);
 }
 animParticles();
 
 /* ============================================================
-   STATS COUNTER ANIMATION
+   CODE WINDOW TABS
    ============================================================ */
-function countUp(el, target, duration) {
-  const step = target / (duration / 16);
-  let val = 0;
-  const t = setInterval(() => {
-    val += step;
-    if (val >= target) { el.textContent = target; clearInterval(t); }
-    else               { el.textContent = Math.floor(val); }
-  }, 16);
+const codeTabs = [...document.querySelectorAll('.code-tabs [role="tab"]')];
+
+function selectTab(tab) {
+  codeTabs.forEach(t => {
+    const on = t === tab;
+    t.setAttribute('aria-selected', String(on));
+    t.tabIndex = on ? 0 : -1;
+    document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+  });
 }
 
-const statsObs = new IntersectionObserver(entries => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      document.querySelectorAll('.stat-number').forEach(el => {
-        countUp(el, parseInt(el.dataset.target), 1400);
-      });
-      statsObs.disconnect();
-    }
+codeTabs.forEach((tab, i) => {
+  tab.addEventListener('click', () => selectTab(tab));
+  tab.addEventListener('keydown', e => {
+    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+    const next = codeTabs[(i + 1) % codeTabs.length];
+    selectTab(next);
+    next.focus();
   });
-}, { threshold: 0.5 });
-
-const statsEl = document.querySelector('.hero-stats');
-if (statsEl) statsObs.observe(statsEl);
+});
 
 /* ============================================================
-   SKILL CIRCLES ANIMATION
+   LIFECYCLE WINDOW
+   The CSS timer bar under the active step drives the autoplay:
+   when its animation ends, the next step opens.
    ============================================================ */
-const CIRC = 2 * Math.PI * 42;  // ≈ 263.9 for r=42
+const run       = document.getElementById('lifecycleRun');
+const runList   = run.querySelector('.run-steps');
+const runSteps  = [...runList.querySelectorAll('[role="tab"]')];
+const runToggle = document.getElementById('runToggle');
+let   stepIdx   = 0;
+let   userPaused = false, inView = false, hovering = false;
 
-function animateCircles() {
-  document.querySelectorAll('.circle-wrap').forEach(wrap => {
-    const pct    = parseInt(wrap.dataset.percent, 10);
-    const circle = wrap.querySelector('.circle-progress');
-    circle.style.strokeDashoffset = CIRC * (1 - pct / 100);
+function showStep(i) {
+  stepIdx = (i + runSteps.length) % runSteps.length;
+  runSteps.forEach((step, n) => {
+    const on = n === stepIdx;
+    step.setAttribute('aria-selected', String(on));
+    step.tabIndex = on ? 0 : -1;
+    step.classList.toggle('done', n < stepIdx);
+    document.getElementById(step.getAttribute('aria-controls')).classList.toggle('on', on);
   });
+  /* Keep the active step visible in the mobile strip without moving the page */
+  const step = runSteps[stepIdx];
+  runList.scrollTo({ left: step.offsetLeft - runList.offsetLeft - 16, behavior: reduceMotion ? 'auto' : 'smooth' });
 }
 
-/* Trigger slightly after page load (hero is already visible) */
-setTimeout(animateCircles, 600);
+function updateRun() {
+  run.classList.toggle('stopped', userPaused);
+  run.classList.toggle('paused', !inView || hovering);
+  runToggle.setAttribute('aria-label', userPaused ? 'Play steps' : 'Pause steps');
+  runToggle.firstElementChild.className = `fas ${userPaused ? 'fa-play' : 'fa-pause'}`;
+}
+
+run.classList.add('live');
+updateRun();
+
+runList.addEventListener('animationend', e => {
+  if (e.animationName === 'step-timer') showStep(stepIdx + 1);
+});
+runToggle.addEventListener('click', () => { userPaused = !userPaused; updateRun(); });
+runSteps.forEach((step, i) => step.addEventListener('click', () => {
+  userPaused = true;
+  updateRun();
+  showStep(i);
+}));
+runList.addEventListener('keydown', e => {
+  const move = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
+  if (!move) return;
+  e.preventDefault();
+  userPaused = true;
+  updateRun();
+  showStep(stepIdx + move);
+  runSteps[stepIdx].focus({ preventScroll: true });
+});
+const runStages = run.querySelector('.run-stages');
+runStages.addEventListener('mouseenter', () => { hovering = true;  updateRun(); });
+runStages.addEventListener('mouseleave', () => { hovering = false; updateRun(); });
+new IntersectionObserver(([entry]) => { inView = entry.isIntersecting; updateRun(); }, { threshold: 0.35 }).observe(run);
 
 /* ============================================================
    BACK TO TOP
@@ -237,11 +291,11 @@ window.addEventListener('scroll', () => {
 }, { passive: true });
 
 backBtn.addEventListener('click', () => {
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+  window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
 });
 
 /* ============================================================
-   CONTACT FORM — floating-label validation + mock send
+   CONTACT FORM — validation, then opens the visitor's email app
    ============================================================ */
 const contactForm = document.getElementById('contactForm');
 const formSuccess = document.getElementById('formSuccess');
@@ -257,26 +311,22 @@ contactForm.addEventListener('submit', e => {
     if (!input.value.trim()) {
       group.classList.add('error');
       valid = false;
-    } else if (input.type === 'email') {
-      const ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(input.value.trim());
-      if (!ok) { group.classList.add('error'); valid = false; }
     }
   });
 
-  if (!valid) return;
+  if (!valid) {
+    contactForm.querySelector('.error input, .error textarea').focus();
+    return;
+  }
 
-  const btn  = contactForm.querySelector('button[type="submit"]');
-  const span = btn.querySelector('span');
-  btn.disabled  = true;
-  span.textContent = 'Sending…';
+  const data = new FormData(contactForm);
+  const subject = encodeURIComponent(data.get('subject'));
+  const body = encodeURIComponent(`${data.get('message')}
 
-  setTimeout(() => {
-    contactForm.reset();
-    btn.disabled     = false;
-    span.textContent = 'Send Message';
-    formSuccess.classList.add('show');
-    setTimeout(() => formSuccess.classList.remove('show'), 4500);
-  }, 1200);
+${data.get('name')}`);
+  window.location.href = `mailto:zackzahoor81@gmail.com?subject=${subject}&body=${body}`;
+  formSuccess.textContent = 'Your email app should now be open. If not, write to zackzahoor81@gmail.com.';
+  formSuccess.classList.add('show');
 });
 
 /* Clear error state on input */
@@ -294,4 +344,5 @@ AOS.init({
   easing:   'ease-out-cubic',
   once:     true,
   offset:   70,
+  disable:  reduceMotion,
 });
